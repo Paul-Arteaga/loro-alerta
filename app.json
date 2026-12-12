@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Loro Alerta",
+    "slug": "loro-alerta",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": { "image": "./assets/splash-icon.png", "resizeMode": "contain", "backgroundColor": "#0B1020" },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.paul.loroalerta",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "com.paul.loroalerta",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B1020",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "Loro Alerta",
+      "shortName": "Loro Alerta",
+      "themeColor": "#0B1020",
+      "backgroundColor": "#0B1020"
+    },
+    "plugins": ["expo-audio", "expo-asset"]
+  }
+}
