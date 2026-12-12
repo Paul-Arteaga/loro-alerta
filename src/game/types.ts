@@ -108,3 +108,19 @@ export type World = {
   levels: Level[];
   glossary: { term: string; def: string }[]; // 4 a 6 términos con definición clara y algo graciosa
 };
+
+/**
+ * Lo que Byte enseña ANTES de cada reto (uno por reto, en el mismo orden que challenges).
+ * Debe enseñar todo lo necesario para resolver ese reto, con un ejemplo igual o muy parecido.
+ */
+export type Lesson = {
+  emoji: string; // un emoji que represente la idea
+  title: string; // título corto (máx. 45 caracteres)
+  text: string; // Byte explica la idea en 1 a 3 frases claras (máx. 280 caracteres), con algo de humor
+  // 1 a 5 ejemplos. good = bien hecho / seguro ✅, bad = mal hecho / trampa ❌, step = paso numerado, info = dato 💡
+  examples: { mark: 'good' | 'bad' | 'step' | 'info'; x: string; note?: string }[];
+  tip: string; // la regla para recordar en una frase (máx. 110 caracteres). Se usa como pista en la práctica.
+};
+
+/** Lecciones de un mundo: por cada id de nivel, una lección por reto. */
+export type WorldLessons = Record<string, Lesson[]>;

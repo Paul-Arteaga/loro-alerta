@@ -1,0 +1,272 @@
+import { WorldLessons } from '../../game/types';
+
+const lessons: WorldLessons = {
+  w8l1: [
+    {
+      emoji: '🏛️',
+      title: 'Cifrado César con desplazamiento 3',
+      text: 'En el cifrado César cada letra se corre 3 lugares en el abecedario: A pasa a D, B a E. Para descifrar, corres cada letra 3 lugares hacia atrás. En el juego giras la rueda con + y − hasta que el texto tenga sentido.',
+      examples: [
+        { mark: 'info', x: 'Cifrar con 3: HOLA → KROD', note: 'H→K, O→R, L→O, A→D.' },
+        { mark: 'step', x: 'Descifrar: KROD, cada letra 3 atrás → HOLA', note: 'D vuelve a A. Así se lee el mensaje.' },
+        { mark: 'info', x: 'Al llegar al final se da la vuelta: X→A, Y→B, Z→C', note: 'Hacia atrás igual: A→X, B→Y, C→Z.' },
+        { mark: 'info', x: 'Los espacios y las comas no cambian, solo las letras' },
+      ],
+      tip: 'Gira la rueda hasta 3: cada letra vuelve 3 lugares atrás y aparecen palabras.',
+    },
+    {
+      emoji: '🔢',
+      title: 'Por qué César ya no protege',
+      text: 'César solo tiene 25 desplazamientos posibles. Un computador los prueba todos en segundos (eso se llama fuerza bruta). Los cifrados modernos tienen tantas llaves que probarlas todas es imposible.',
+      examples: [
+        { mark: 'good', x: 'Solo hay 25 desplazamientos posibles: se prueban todos en segundos', note: 'Pocas llaves = se rompe probando.' },
+        { mark: 'bad', x: 'Porque está en latín y nadie lo entiende', note: 'Funciona con cualquier idioma.' },
+        { mark: 'bad', x: 'Porque es tan difícil que ni el que recibe lo lee', note: 'Al revés: es tan fácil que lo lee cualquiera.' },
+        { mark: 'bad', x: 'Porque Julio César cobra derechos de autor', note: 'Sus abogados se jubilaron hace milenios.' },
+      ],
+      tip: 'Pocas llaves posibles = cifrado débil. César tiene solo 25.',
+    },
+    {
+      emoji: '🗝️',
+      title: 'César con otra llave: 7',
+      text: 'Ahora la llave es 7: cada letra se corrió 7 lugares. Tú no sabes la llave al empezar, así que giras la rueda con + y − probando hasta que aparezcan palabras. Cuando llegues a 7, el mensaje se leerá clarito.',
+      examples: [
+        { mark: 'info', x: 'Cifrar con 7: LORO → SVYV', note: 'L→S, O→V, R→Y, O→V.' },
+        { mark: 'step', x: 'Descifrar: SVYV, cada letra 7 atrás → LORO' },
+        { mark: 'info', x: 'Vuelta al abecedario con 7: W→D, X→E, Y→F, Z→G', note: 'Hacia atrás: D→W, E→X.' },
+        { mark: 'info', x: 'Truco: mira una palabra corta (LA, Y, DE) y gira hasta que se lea' },
+      ],
+      tip: 'Prueba giros con + y − hasta que aparezcan palabras reales. Aquí la llave es 7.',
+    },
+    {
+      emoji: '🔒',
+      title: 'Protegido o a la vista',
+      text: 'Algo viaja protegido cuando está cifrado y solo quien tiene la llave lo lee: https con candado, chats de extremo a extremo, discos cifrados. Queda a la vista si va sin cifrar, si la clave está expuesta o si usas un cifrado de juguete.',
+      examples: [
+        { mark: 'good', x: 'Pagar en una página https con candado, o un chat de extremo a extremo', note: 'Lo que envías va cifrado.' },
+        { mark: 'good', x: 'Notebook con disco cifrado y clave al encender', note: 'Si te lo roban, los archivos son puro enredo.' },
+        { mark: 'bad', x: 'Escribir tu clave en un formulario http:// sin candado', note: 'Viaja como postal: cualquiera la lee en el camino.' },
+        { mark: 'bad', x: 'Tu clave en un post-it o mandada por correo a "soporte"', note: 'Clave expuesta, cifrado inútil. Ningún soporte serio la pide.' },
+        { mark: 'bad', x: 'Un mensaje "secreto" en César mandado por correo', note: 'Se descifra en segundos: es un juego, no protección.' },
+      ],
+      tip: 'Candado https, extremo a extremo o disco cifrado = protegido. Clave expuesta o César = a la vista.',
+    },
+  ],
+  w8l2: [
+    {
+      emoji: '📨',
+      title: 'Extremo a extremo',
+      text: 'Con cifrado de extremo a extremo las llaves viven solo en tu teléfono y en el de tu contacto. La empresa transporta un enredo que no puede leer, y el Wi-Fi tampoco. Ojo: si alguien desbloquea tu celular, lo lee igual.',
+      examples: [
+        { mark: 'good', x: 'Solo tú y la persona con quien hablas', note: 'Los dos extremos tienen la llave.' },
+        { mark: 'bad', x: 'Tú, tu contacto y los empleados de Charla', note: 'La empresa no tiene la llave.' },
+        { mark: 'bad', x: 'Cualquiera conectado al mismo Wi-Fi', note: 'En el Wi-Fi solo se ve un enredo cifrado.' },
+        { mark: 'bad', x: 'Nadie, ni siquiera tú', note: 'Tan extremo no es: ustedes dos sí lo leen.' },
+      ],
+      tip: 'Extremo a extremo = solo quien envía y quien recibe pueden leer.',
+    },
+    {
+      emoji: '🧂',
+      title: 'Un sitio serio no sabe tu clave',
+      text: 'Un sitio serio guarda solo un hash de tu clave, no la clave. Por eso, si olvidas la clave, te manda un enlace para crear una nueva. Si te la puede mostrar, la guarda mal. Busca 3 señales en este correo.',
+      examples: [
+        { mark: 'bad', x: '"Tu contraseña actual es: Gatito2024"', note: 'Si te la muestran, la guardan en texto plano.' },
+        { mark: 'bad', x: '"También te la enviamos por SMS al +56 9 1111 2222"', note: 'Más copias de tu clave en más lugares.' },
+        { mark: 'bad', x: '"Te recomendamos no cambiarla: ¡es muy bonita!"', note: 'Si tu clave viajó a la vista, hay que cambiarla.' },
+        { mark: 'good', x: '"Haz clic en el enlace para crear una contraseña nueva"', note: 'Así lo hace un sitio que guarda bien tus datos.' },
+      ],
+      tip: 'Busca 3: te muestran la clave, te la reenvían y te dicen que no la cambies.',
+    },
+    {
+      emoji: '🔑',
+      title: 'Palabras del cifrado',
+      text: 'Para hablar de cifrado necesitas cinco palabras clave (sin chiste). Apréndelas con sus significados en simple y verás que no es magia, es pura lógica de loro detective.',
+      examples: [
+        { mark: 'info', x: 'Cifrado: revuelve el mensaje; con la llave correcta se vuelve a leer' },
+        { mark: 'info', x: 'Hash: huella de largo fijo; si cambia una coma del archivo, cambia toda la huella' },
+        { mark: 'info', x: 'Extremo a extremo: solo quien envía y quien recibe tienen las llaves' },
+        { mark: 'info', x: 'Texto plano: tal cual, legible para cualquiera que lo vea' },
+        { mark: 'info', x: 'Llave: el secreto que permite cifrar y descifrar' },
+      ],
+      tip: 'Cifrado se revierte con llave; hash es huella sin vuelta; texto plano se lee tal cual.',
+    },
+    {
+      emoji: '🔄',
+      title: 'César con llave 13',
+      text: 'Esta vez la llave es 13: cada letra se corrió 13 lugares. Como el abecedario tiene 26 letras, correr 13 adelante o 13 atrás da lo mismo. Gira la rueda con + y − hasta que el texto tenga sentido.',
+      examples: [
+        { mark: 'info', x: 'Cifrar con 13: LORO → YBEB', note: 'L→Y, O→B, R→E, O→B.' },
+        { mark: 'step', x: 'Descifrar: YBEB, cada letra 13 atrás → LORO' },
+        { mark: 'info', x: 'Vuelta al abecedario: N→A, O→B, Z→M', note: 'Con 13, A↔N, B↔O: van en parejas.' },
+      ],
+      tip: 'Gira hasta 13: cada letra cambia por la que está a 13 lugares.',
+    },
+  ],
+  w8l3: [
+    {
+      emoji: '🧩',
+      title: 'Los tres tipos de factor',
+      text: 'Para verificar que eres tú hay tres tipos de prueba: algo que sabes (está en tu cabeza), algo que tienes (un objeto en tu mano) y algo que eres (tu cuerpo). Yo tengo los tres: clave, llave y pata.',
+      examples: [
+        { mark: 'info', x: 'Algo que sabes: tu contraseña, tu PIN de 6 dígitos, la respuesta a "¿tu comida favorita?"', note: 'La pregunta de comida es un factor débil si lo publicaste.' },
+        { mark: 'info', x: 'Algo que tienes: app autenticadora en tu celular, llave de seguridad USB' },
+        { mark: 'info', x: 'Algo que eres: tu huella digital, el reconocimiento de tu cara' },
+      ],
+      tip: 'Lo memorizas = sabes; lo llevas en la mano = tienes; es tu cuerpo = eres.',
+    },
+    {
+      emoji: '🔌',
+      title: 'El segundo factor más difícil de engañar',
+      text: 'Una página falsa puede pedirte un código SMS y usarlo al tiro. Una llave de seguridad física revisa el dominio real del sitio: en una página clon simplemente no funciona. Por eso es la más resistente.',
+      examples: [
+        { mark: 'good', x: 'Llave de seguridad física (USB o NFC)', note: 'No funciona en un sitio clon.' },
+        { mark: 'bad', x: 'Un código por SMS', note: 'Mejor que nada, pero te lo pueden pedir o robar con tu chip.' },
+        { mark: 'bad', x: 'Una pregunta secreta sobre tu comida favorita', note: 'Si la publicaste, ya no es secreta.' },
+        { mark: 'bad', x: 'Ninguno, y una clave más corta para recordarla', note: 'Puerta abierta con alfombra de bienvenida.' },
+      ],
+      tip: 'Contra páginas falsas, la llave de seguridad física gana: revisa el dominio real.',
+    },
+    {
+      emoji: '🐧',
+      title: 'El "soporte" que quiere tu código',
+      text: 'Tu código de verificación es para entrar tú, nadie legítimo te lo pide. El falso soporte prueba de tres formas: pide el código, presume que sabe tu nombre con amenaza de reloj, y te pide aprobar un inicio de sesión.',
+      examples: [
+        { mark: 'good', x: 'Pide el código → "Es para entrar yo. No lo comparto"', note: 'Ni completo ni la mitad: a medias igual ayuda.' },
+        { mark: 'good', x: '"Sabemos tu nombre, o borramos tu cuenta en 10 min" → "Lo reviso yo en la app oficial"', note: 'Tu nombre se consigue fácil. El reloj es urgencia falsa.' },
+        { mark: 'good', x: '"Aprueba el aviso de inicio desde otro país" → Lo rechazo, cambio la clave y cierro sesiones', note: 'Si llega ese aviso, alguien tiene tu clave.' },
+        { mark: 'bad', x: '"La apruebo, total es una prueba"', note: 'Le abres la puerta al ladrón con tu propio dedo.' },
+      ],
+      tip: 'Códigos y avisos de inicio son solo tuyos: no se dictan, no se aprueban por pedido ajeno.',
+    },
+    {
+      emoji: '📲',
+      title: 'Activar 2FA con app autenticadora',
+      text: 'Primero llegas al lugar correcto en la configuración, luego vinculas la app con el QR, confirmas que funciona con un código y al final guardas los códigos de respaldo por si pierdes el teléfono.',
+      examples: [
+        { mark: 'step', x: 'Entra a Seguridad en la configuración de tu cuenta' },
+        { mark: 'step', x: 'Elige "Verificación en dos pasos"' },
+        { mark: 'step', x: 'Escanea el código QR con la app autenticadora' },
+        { mark: 'step', x: 'Escribe el código de 6 dígitos para confirmar' },
+        { mark: 'step', x: 'Guarda los códigos de respaldo en un lugar seguro' },
+      ],
+      tip: 'Seguridad, dos pasos, QR, código de confirmación y códigos de respaldo.',
+    },
+  ],
+  w8l4: [
+    {
+      emoji: '💾',
+      title: 'La regla de respaldo 3-2-1',
+      text: '3-2-1 significa: 3 copias de tus datos, en 2 tipos de almacenamiento distintos, y 1 fuera de casa o en la nube. Así sobrevives a un disco roto, un robo o un virus que secuestra archivos.',
+      examples: [
+        { mark: 'good', x: 'Fotos en el notebook, en un disco externo y en la nube', note: '3 copias, 2 medios, 1 fuera de casa.' },
+        { mark: 'bad', x: '3 copias en el mismo disco', note: 'Si el disco muere, mueren las 3 juntitas.' },
+        { mark: 'bad', x: 'Respaldar 3 veces al año, 2 archivos, en 1 pendrive', note: 'Un solo lugar: si se pierde, adiós.' },
+        { mark: 'bad', x: '3 contraseñas, 2 correos y 1 loro vigilando', note: 'Me halaga, pero no es eso.' },
+      ],
+      tip: '3 copias, 2 tipos de almacenamiento, 1 fuera de casa.',
+    },
+    {
+      emoji: '🧭',
+      title: 'César con llave 4',
+      text: 'Ahora la llave es 4: cada letra se corrió 4 lugares adelante. Para leer, cada letra vuelve 4 atrás. Gira la rueda con + y − hasta que el consejo de Byte tenga sentido.',
+      examples: [
+        { mark: 'info', x: 'Cifrar con 4: LORO → PSVS', note: 'L→P, O→S, R→V, O→S.' },
+        { mark: 'step', x: 'Descifrar: PSVS, cada letra 4 atrás → LORO' },
+        { mark: 'info', x: 'Vuelta al abecedario con 4: W→A, X→B, Y→C, Z→D', note: 'Hacia atrás: A→W, D→Z.' },
+        { mark: 'info', x: 'No hay Ñ ni tildes: MAÑANA se escribe MANANA' },
+      ],
+      tip: 'Gira hasta 4: cada letra vuelve 4 lugares y aparece el consejo.',
+    },
+    {
+      emoji: '🚨',
+      title: 'Si alguien entra a tu correo',
+      text: 'Primero recuperas el control (clave nueva y cerrar sesiones), después refuerzas con 2FA, revisas qué dejó el intruso y avisas a tus contactos para cortar la cadena. Respira; yo ya lo hice por los dos.',
+      examples: [
+        { mark: 'step', x: 'Cambia la contraseña desde un dispositivo seguro' },
+        { mark: 'step', x: 'Cierra todas las sesiones abiertas' },
+        { mark: 'step', x: 'Activa la verificación en dos pasos' },
+        { mark: 'step', x: 'Revisa reenvíos automáticos y apps conectadas' },
+        { mark: 'step', x: 'Avisa a tus contactos que no abran mensajes raros tuyos' },
+      ],
+      tip: 'Clave, sesiones, 2FA, revisar reenvíos y apps, avisar.',
+    },
+    {
+      emoji: '🚪',
+      title: 'Mínimo privilegio',
+      text: 'Cada persona o app recibe solo el acceso que necesita para su tarea. Acceso completo solo para lo tuyo; limitado para quien necesita una parte; ninguno para quien no lo necesita o no pediste.',
+      examples: [
+        { mark: 'info', x: 'Acceso completo: tú, a tu propia cuenta del banco', note: 'Es tuya. Eso sí, con 2FA.' },
+        { mark: 'info', x: 'Acceso limitado: sobrino con cuenta de invitado; contadora solo a la carpeta de boletas', note: 'Lo justo para su tarea, nada más.' },
+        { mark: 'info', x: 'Ningún acceso: "técnico" que llamó sin que lo pidieras; linterna que pide contactos', note: 'Si no lo pediste o no lo necesita, no entra.' },
+        { mark: 'info', x: 'Ningún acceso: practicante nuevo a la planilla de sueldos de todos', note: 'No es parte de su trabajo.' },
+      ],
+      tip: 'Solo lo que necesita: tuyo = completo, una parte = limitado, no lo necesita = ninguno.',
+    },
+  ],
+  w8l5: [
+    {
+      emoji: '👑',
+      title: 'La obra maestra de Don Clic',
+      text: 'Este correo tiene 5 señales para tocar: remitente falso, saludo genérico, urgencia escrita con errores de ortografía (todo en un mismo trozo), un adjunto .exe y un enlace cuyo dominio real no es el banco.',
+      examples: [
+        { mark: 'bad', x: 'seguridad@bancocondor-alertas.top', note: 'El banco real usa bancocondor.cl, no un .top.' },
+        { mark: 'bad', x: 'Estimado usuario:', note: 'Saludo genérico: tu banco sabe tu nombre.' },
+        { mark: 'bad', x: 'Si no verifica en 1 hora, su cuenta sera suspendida para sienpre', note: 'Urgencia falsa + errores ("sienpre", "sera" sin tilde).' },
+        { mark: 'bad', x: 'Verificacion_Cuenta.exe', note: 'Un .exe es un programa. Ningún banco lo manda: es malware.' },
+        { mark: 'bad', x: 'bancocondor.cl.verifica-ya.top', note: 'El dominio real es lo del final, antes de la primera barra: verifica-ya.top.' },
+      ],
+      tip: 'Toca 5 trozos: remitente, saludo genérico, urgencia con errores, el .exe y el enlace.',
+    },
+    {
+      emoji: '🧰',
+      title: 'El falso técnico al teléfono',
+      text: 'El falso técnico usa miedo, luego pide instalar un programa de acceso remoto y al final pide tu código SMS. Tres trucos, misma defensa: tú eliges el canal oficial y no entregas ni control ni códigos.',
+      examples: [
+        { mark: 'good', x: '"Su router manda virus" → "Corto y llamo al número oficial de mi boleta"', note: 'Asustarte o pagarle es lo que busca.' },
+        { mark: 'good', x: '"Instale AyudaRemota Pro" → "No instalo programas que pide un desconocido"', note: 'El acceso remoto le da control total de tu equipo.' },
+        { mark: 'good', x: '"Dígame el código SMS" → "Es solo mío. Corto y aviso a mi compañía"', note: 'Ni completo ni la mitad.' },
+        { mark: 'bad', x: '"Le digo solo la mitad, para que vea que confío"', note: 'Con la mitad e insistencia consigue el resto.' },
+      ],
+      tip: 'Corta y llama tú al número oficial. Nada de acceso remoto ni códigos.',
+    },
+    {
+      emoji: '⚡',
+      title: 'Repaso relámpago',
+      text: 'Junta todo lo aprendido: es defensa si usa canales oficiales, claves únicas, actualizaciones o respaldos. Es trampa si viene por Wi-Fi abierto, dominios raros, apps fuera de la tienda o datos publicados.',
+      examples: [
+        { mark: 'bad', x: 'Entrar al banco desde el Wi-Fi abierto "Mall_Gratis_100%"', note: 'Puede ser falso y espiarte. Usa datos móviles.' },
+        { mark: 'bad', x: 'SMS: "Paga $1.990 para liberar tu paquete en rayo-envios.top"', note: 'Cobro chico, dominio raro y apuro: smishing.' },
+        { mark: 'bad', x: 'Descargar un .apk "Premium gratis" de un foro, o publicar tu boleto con el código', note: 'Malware de regalo y vuelo regalado.' },
+        { mark: 'good', x: 'Frase de contraseña distinta en cada sitio, guardada en un gestor', note: 'Si un sitio se filtra, el resto sigue a salvo.' },
+        { mark: 'good', x: 'Instalar la actualización de Ajustes; fotos en teléfono, disco externo y nube', note: 'Agujeros tapados y respaldo 3-2-1.' },
+      ],
+      tip: 'Canal oficial, clave única, actualizar y respaldar = defensa. Lo raro y gratis = trampa.',
+    },
+    {
+      emoji: '🏰',
+      title: 'Tu clave maestra invencible',
+      text: 'La clave maestra de tu gestor debe ser la más fuerte: 16 o más caracteres, al menos 4 palabras separadas por espacio o guion, sin tu nombre ni el de Byte, sin años y que no esté en listas de claves comunes.',
+      examples: [
+        { mark: 'good', x: 'mango-faro-tiza-violin', note: '4 palabras al azar, 22 caracteres, sin datos personales.' },
+        { mark: 'bad', x: 'Byte loro 2024', note: 'Solo 3 palabras, con nombre y año.' },
+        { mark: 'bad', x: 'contraseña segura', note: 'Corta, 2 palabras y muy común.' },
+        { mark: 'bad', x: 'Camila 1995 gato feliz', note: '4 palabras, pero con nombre y año: fácil de adivinar.' },
+      ],
+      tip: '4+ palabras al azar, 16+ caracteres, sin nombres ni años.',
+    },
+    {
+      emoji: '🧠',
+      title: 'El combo final: SMS + Wi-Fi gratis',
+      text: 'Un SMS de "compra aprobada" con un número para llamar es un anzuelo: ese número es del estafador. No lo uses. Sal del Wi-Fi gratis y revisa en la app oficial del banco con datos móviles.',
+      examples: [
+        { mark: 'good', x: 'Ignoro el número, apago el Wi-Fi y reviso la app oficial con datos móviles', note: 'Canal y conexión que tú elegiste.' },
+        { mark: 'bad', x: 'Llamo a ese número y doy mis datos para anular', note: 'Te contesta Don Clic con voz de ejecutivo.' },
+        { mark: 'bad', x: 'Respondo "NO FUI YO" con mi RUT', note: 'Confirmas tu número y regalas tu RUT.' },
+        { mark: 'bad', x: 'Publico la captura con mi tarjeta visible', note: 'Combo perdedor: ahora la Chismosa también la tiene.' },
+      ],
+      tip: 'Nunca uses el número del SMS. Revisa en la app oficial con una conexión confiable.',
+    },
+  ],
+};
+
+export default lessons;

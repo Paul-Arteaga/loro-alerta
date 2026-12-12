@@ -3,7 +3,8 @@ import React from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAudioPlayer } from 'expo-audio';
 import App from '../App';
-import { ALL_LEVELS } from '../src/data/worlds';
+import { ALL_LEVELS, lessonsFor } from '../src/data/worlds';
+import { Level } from '../src/game/types';
 import { Challenge } from '../src/game/types';
 
 const tick = (ms = 1000) => act(async () => { jest.advanceTimersByTime(ms); await Promise.resolve(); });
@@ -67,6 +68,43 @@ async function solve(c: Challenge) {
   await tick(300);
 }
 
+async function solveAndContinue(levelId: string, c: Challenge) {
+  await solve(c);
+  const cont = screen.queryByTestId('continue');
+  if (!cont) {
+    const dbg = screen.queryAllByText(/Señales|corazones|Era|Esa parte/).map((e: any) => JSON.stringify(e.props.children)).join(' | ');
+    throw new Error(`${levelId}: el reto ${c.t} «${c.q}» no terminó. ${dbg} ${screen.queryByTestId('banner') ? 'banner' : ''}`);
+  }
+  await press(cont);
+  await tick(100);
+}
+
+/** Juega un nivel completo: lección → práctica de cada reto, después la prueba. */
+async function playLevel(level: Level) {
+  const lessons = lessonsFor(level.id);
+  expect(lessons).toHaveLength(level.challenges.length);
+  await press(screen.getByTestId('start-level'));
+  await tick(100);
+  for (const [i, c] of level.challenges.entries()) {
+    // primero Byte enseña: la lección de este reto está en pantalla
+    expect(screen.getByTestId('lesson-card')).toBeTruthy();
+    expect(screen.getByText(lessons[i].title)).toBeTruthy();
+    expect(screen.queryByTestId('continue')).toBeNull();
+    await press(screen.getByTestId('learn-next'));
+    await tick(100);
+    expect(screen.getByText(/PRÁCTICA/)).toBeTruthy();
+    await solveAndContinue(level.id, c);
+  }
+  // recién ahora la prueba que cuenta
+  expect(screen.getByText('¡Hora de la prueba!')).toBeTruthy();
+  await press(screen.getByTestId('start-test'));
+  await tick(100);
+  for (const c of level.challenges) {
+    expect(screen.getByText(/PRUEBA/)).toBeTruthy();
+    await solveAndContinue(level.id, c);
+  }
+}
+
 beforeEach(async () => {
   await AsyncStorage.clear();
   jest.useFakeTimers();
@@ -82,18 +120,7 @@ test('se juegan los 40 niveles de principio a fin, en orden, sin modo prueba', a
   await press(screen.getByTestId('level-w1l1'));
   await tick(100);
   for (const [n, level] of ALL_LEVELS.entries()) {
-    await press(screen.getByTestId('start-level'));
-    await tick(100);
-    for (const c of level.challenges) {
-      await solve(c);
-      const cont = screen.queryByTestId('continue');
-      if (!cont) {
-        const dbg = screen.queryAllByText(/Señales|corazones|Era|Esa parte/).map((e: any) => JSON.stringify(e.props.children)).join(' | ');
-        throw new Error(`${level.id}: el reto ${c.t} «${c.q}» no terminó. ${dbg} ${screen.queryByTestId('banner') ? 'banner' : ''}`);
-      }
-      await press(cont);
-      await tick(100);
-    }
+    await playLevel(level);
     await tick(3000);
     expect(screen.getByTestId('result-stars').props.children).toBe('⭐ ⭐ ⭐');
     if (n < ALL_LEVELS.length - 1) {
@@ -106,31 +133,71 @@ test('se juegan los 40 niveles de principio a fin, en orden, sin modo prueba', a
   await tick(100);
   expect(screen.getByText('⭐ 120/120')).toBeTruthy();
   expect(screen.getByText('🏁 40/40')).toBeTruthy();
-  expect((global as any).__played.length).toBeGreaterThan(300); // sonó en cada acción
+  expect((global as any).__played.length).toBeGreaterThan(600); // sonó en cada acción
   expect((createAudioPlayer as jest.Mock).mock.calls.length).toBeGreaterThan(10); // efectos distintos + músicas
 }, 600000);
 
-test('los errores quitan corazones, sin corazones se pierde y se puede reintentar', async () => {
+test('en la práctica un error no quita vida; en la prueba sí, y se puede reintentar', async () => {
   await render(<App />);
   await tick(100);
   await onboard('Ana');
+  const level = ALL_LEVELS[0];
   await press(screen.getByTestId('level-w1l1'));
   await tick(100);
   await press(screen.getByTestId('start-level'));
   await tick(100);
-  const c = ALL_LEVELS[0].challenges[0];
+  // antes de cualquier pregunta, Byte enseña
+  expect(screen.getByTestId('lesson-card')).toBeTruthy();
+  expect(screen.queryByLabelText(/^\d corazones$/)).toBeNull();
+  await press(screen.getByTestId('learn-next'));
+  await tick(100);
+  const c = level.challenges[0];
   if (c.t !== 'quiz') throw new Error('se esperaba quiz');
   const bad = c.opts.find((o) => !o.ok)!;
+  // práctica: equivocarse no quita corazones y ofrece practicar otra vez o ver la lección
+  await press(screen.getAllByLabelText(bad.text)[0]);
+  await tick(300);
+  expect(screen.getByText('Casi, así se hace')).toBeTruthy();
+  expect(screen.getByLabelText('Sin perder corazones')).toBeTruthy();
+  expect(screen.getByText(/Recuerda:/)).toBeTruthy();
+  await press(screen.getByTestId('review-lesson'));
+  await tick(100);
+  expect(screen.getByTestId('lesson-card')).toBeTruthy();
+  await press(screen.getByTestId('learn-next'));
+  await tick(100);
+  await solveAndContinue(level.id, c);
+  // swipe en práctica: errores sin perder vida
+  await press(screen.getByTestId('learn-next'));
+  await tick(100);
+  const sw = level.challenges[1] as any;
+  for (let k = 0; k < sw.items.length && screen.queryByTestId('swipe-item'); k++) {
+    const x = screen.getByTestId('swipe-item').props.children;
+    const it = sw.items.find((i: any) => i.x === x);
+    await press(screen.getByTestId(it.bad ? 'swipe-safe' : 'swipe-bad'));
+    await tick(1200);
+  }
+  expect(screen.queryByText('¡Sin corazones!')).toBeNull();
+  expect(screen.getByLabelText('Sin perder corazones')).toBeTruthy();
+  if (screen.queryByTestId('continue')) { await press(screen.getByTestId('continue')); await tick(100); }
+  for (const [i, ch] of level.challenges.entries()) {
+    if (i < 2) continue;
+    await press(screen.getByTestId('learn-next'));
+    await tick(100);
+    await solveAndContinue(level.id, ch);
+  }
+  // prueba: ahora un error sí quita corazones
+  await press(screen.getByTestId('start-test'));
+  await tick(100);
+  expect(screen.getByLabelText('5 corazones')).toBeTruthy();
   await press(screen.getAllByLabelText(bad.text)[0]);
   await tick(300);
   expect(screen.getByText('¡Ups!')).toBeTruthy();
   expect(screen.getByLabelText('4 corazones')).toBeTruthy();
-  // segundo reto (swipe): equivocarse a propósito hasta perder
   await press(screen.getByTestId('continue'));
   await tick(100);
   for (let k = 0; k < 6 && !screen.queryByTestId('retry'); k++) {
     const x = screen.getByTestId('swipe-item').props.children;
-    const it = (ALL_LEVELS[0].challenges[1] as any).items.find((i: any) => i.x === x);
+    const it = sw.items.find((i: any) => i.x === x);
     await press(screen.getByTestId(it.bad ? 'swipe-safe' : 'swipe-bad'));
     await tick(1200);
   }
@@ -139,12 +206,28 @@ test('los errores quitan corazones, sin corazones se pierde y se puede reintenta
   await press(screen.getByTestId('retry'));
   await tick(100);
   expect(screen.getByLabelText('5 corazones')).toBeTruthy();
+  expect(screen.getByText(/PRUEBA/)).toBeTruthy();
+  // repasar desde las lecciones también funciona
+  await press(screen.getAllByLabelText(bad.text)[0]);
+  await tick(300);
+  await press(screen.getByTestId('exit-level'));
+  await tick(100);
+  expect(screen.getByTestId('level-w1l1')).toBeTruthy();
 });
 
 test('arcade, glosario, gorros y ajustes abren', async () => {
   await render(<App />);
   await tick(100);
   await onboard('Leo');
+  await press(screen.getByTestId('go-arcade'));
+  // sin niveles terminados no hay nada aprendido: el arcade espera
+  expect(screen.queryByTestId('arcade-start')).toBeNull();
+  expect(screen.getByText(/Termina el primer nivel/)).toBeTruthy();
+  await press(screen.getByText('Volver'));
+  await press(screen.getByTestId('go-settings'));
+  await fireEvent(screen.getByTestId('sw-unlock'), 'valueChange', true);
+  await press(screen.getByText('Volver'));
+  await tick(100);
   await press(screen.getByTestId('go-arcade'));
   await press(screen.getByTestId('arcade-start'));
   await tick(100);
@@ -160,7 +243,6 @@ test('arcade, glosario, gorros y ajustes abren', async () => {
   expect(screen.getByText(/Gorros de Byte/)).toBeTruthy();
   await press(screen.getByText('Volver'));
   await press(screen.getByTestId('go-settings'));
-  await fireEvent(screen.getByTestId('sw-unlock'), 'valueChange', true);
   await press(screen.getByText('Volver'));
   await tick(100);
   expect(screen.getByTestId('level-w8l5')).toBeTruthy();

@@ -188,7 +188,7 @@ const w: World = {
       challenges: [
         {
           t: 'spot',
-          q: 'Este correo dice que tu clave se filtró. Toca las 3 señales de que es una trampa.',
+          q: 'Este correo dice que tu clave se filtró. Toca las 4 señales de que es una trampa.',
           kind: 'email',
           from: 'alertas@bancocondor-verificacion.xyz',
           fromFlag: 'bancocondor-verificacion.xyz',
@@ -308,7 +308,7 @@ const w: World = {
         },
         {
           t: 'spot',
-          q: 'Adivinator te manda un "aviso de seguridad" por SMS. Toca las 3 señales de engaño.',
+          q: 'Adivinator te manda un "aviso de seguridad" por SMS. Toca las 4 señales de engaño.',
           kind: 'sms',
           from: '+56 9 4471 0032',
           fromFlag: '+56 9 4471 0032',

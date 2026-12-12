@@ -1,0 +1,271 @@
+import { WorldLessons } from '../../game/types';
+
+const lessons: WorldLessons = {
+  w7l1: [
+    {
+      emoji: '🎫',
+      title: 'El boleto no se presume',
+      text: 'El boleto de avión tiene un código de reserva y un código de barras: con ellos alguien puede ver, cambiar o anular tu vuelo. Presume el viaje, no el papel. Yo presumo mis plumas y nadie me roba nada.',
+      examples: [
+        { mark: 'good', x: 'Foto del cielo desde la ventanilla, sin boleto', note: 'Presumes igual. Las nubes no tienen código de reserva.' },
+        { mark: 'bad', x: 'Foto del boleto con el código de barras: "¡Me voooy!"', note: 'Con ese código, viaja otro (o te anula el vuelo).' },
+        { mark: 'bad', x: 'El boleto tapando solo tu nombre con un sticker', note: 'El código sigue visible y tu apellido sale de tu perfil.' },
+        { mark: 'bad', x: 'El boleto completo en una historia de 24 horas', note: 'Una captura toma un segundo. Lo efímero no es tan efímero.' },
+      ],
+      tip: 'Muestra el viaje, nunca el boleto: si se ve el código, se ve todo.',
+    },
+    {
+      emoji: '🍬',
+      title: 'Datos golosos vs. publicables',
+      text: 'Un dato goloso es el que sirve para adivinar tus claves o hacerse pasar por ti: fecha con año, RUT, carnet, respuestas de preguntas de seguridad. Tu almuerzo, tus memes y tus opiniones no le sirven a la Chismosa.',
+      examples: [
+        { mark: 'bad', x: 'Fecha de nacimiento completa con año, o tu RUT en un comentario de sorteo', note: 'Pistas de claves y datos para suplantarte. Un sorteo serio no pide RUT ahí.' },
+        { mark: 'bad', x: 'Foto de tu carnet por ambos lados', note: 'Nombre, RUT, número de documento y firma: trámites a tu nombre.' },
+        { mark: 'bad', x: 'El nombre de tu primera mascota en una "cadena de recuerdos"', note: 'Es una pregunta de seguridad clásica: la cadena pesca respuestas.' },
+        { mark: 'good', x: 'Foto de tu completo italiano, un meme de gato o tu opinión sobre la marraqueta', note: 'Nada de eso abre una cuenta ni te suplanta.' },
+      ],
+      tip: 'Si sirve para adivinar una clave o hacer un trámite, es goloso: no se publica.',
+    },
+    {
+      emoji: '📝',
+      title: 'Revisa el borrador antes de subir',
+      text: 'Antes de publicar, léelo como si fueras la Chismosa. En este borrador hay 3 datos que no deben salir: tu RUT, tu fecha de nacimiento con año y tu dirección exacta. Lo demás (la alegría, los emojis) está perfecto.',
+      examples: [
+        { mark: 'bad', x: 'RUT 12.345.678-9', note: 'RUT + nombre = media suplantación de identidad.' },
+        { mark: 'bad', x: 'Nací el 14/03/1990', note: 'Fecha con año: pista de claves y dato de verificación.' },
+        { mark: 'bad', x: 'Celebro en Av. Los Aromos 1234, depto. 56', note: 'Tu dirección pública. Mejor invita por mensaje privado.' },
+        { mark: 'good', x: '¡Me llegó el carnet nuevo! Salí igual de mal que siempre jajaja', note: 'Contar la noticia está bien; mostrar sus datos, no.' },
+      ],
+      tip: 'Busca 3 cosas: RUT, fecha con año y dirección. El resto del texto es normal.',
+    },
+    {
+      emoji: '🗂️',
+      title: 'Para qué usan cada dato',
+      text: 'Cada dato le sirve al estafador para algo distinto: unos para adivinar claves o preguntas de seguridad, otros para robar tu identidad y otros para saber dónde encontrarte. Ordénalos y verás el plan completo.',
+      examples: [
+        { mark: 'info', x: 'Adivinar claves: nombre de tu mascota, año de nacimiento, colegio donde estudiaste', note: 'Son preguntas de seguridad típicas y lo primero que prueban en una clave.' },
+        { mark: 'info', x: 'Robar identidad o hacer trámites: foto del carnet por ambos lados, firma escaneada', note: 'Sirven para abrir cuentas, pedir créditos o falsificar documentos.' },
+        { mark: 'info', x: 'Saber dónde encontrarte: dirección con depto., foto del auto con patente y tu casa', note: 'Patente + fachada = te ubican en dos clics.' },
+      ],
+      tip: 'Preguntas de seguridad = claves; documentos y firma = identidad; dirección y patente = ubicación.',
+    },
+  ],
+  w7l2: [
+    {
+      emoji: '📍',
+      title: 'Lo que delata tu rutina',
+      text: 'Una foto delata cuando dice dónde estás, cuándo tu casa queda sola o dónde vive alguien. Compartir ubicación con una persona de confianza, publicar a la vuelta o subir al perro es tranqui.',
+      examples: [
+        { mark: 'bad', x: '"Llegando al gym como todos los lunes a las 7:00" con ubicación', note: 'Revela cuándo sales y cuándo tu casa queda vacía.' },
+        { mark: 'bad', x: 'Check-in en el aeropuerto: "¡Nos vamos 15 días!"', note: 'Cartel de "casa vacía hasta el día 15".' },
+        { mark: 'bad', x: 'Foto frente a tu casa con el número, o tu hija con la insignia del colegio', note: 'Das tu dirección o dónde está la niña todos los días.' },
+        { mark: 'good', x: 'Ubicación en tiempo real solo con tu pareja durante el viaje', note: 'Con una persona de confianza y por un rato, es seguridad.' },
+        { mark: 'good', x: 'Atardecer subido una semana después de volver, o el perro en el sillón', note: 'Ya no hay casa sola que cuidar. El perro solo delata que es flojo.' },
+      ],
+      tip: 'Si revela dónde estás ahora, tu rutina, tu dirección o el colegio, delata.',
+    },
+    {
+      emoji: '🏖️',
+      title: 'Las fotos del viaje, a la vuelta',
+      text: 'Publicar en vivo avisa que tu casa está sola. El mejor momento para subir las fotos de la playa es cuando ya volviste: se ven igual de lindas y nadie sabe cuándo no estabas.',
+      examples: [
+        { mark: 'good', x: 'Subir las fotos cuando vuelvo a casa', note: 'Misma envidia, cero casa sola.' },
+        { mark: 'bad', x: 'En vivo y con ubicación, para que me envidien en tiempo real', note: 'La envidia en tiempo real le avisa a cualquiera.' },
+        { mark: 'bad', x: 'En vivo, pero con el perfil en "amigos de amigos"', note: 'Amigos de amigos pueden ser miles de desconocidos.' },
+        { mark: 'bad', x: 'En vivo con #CasaSolaPeroConAlarma', note: 'Avisar que la casa está sola es una invitación, con alarma o sin ella.' },
+      ],
+      tip: 'Vacaciones en vivo = casa sola en vivo. Publica al volver.',
+    },
+    {
+      emoji: '🌴',
+      title: 'La cuenta simpática que pregunta todo',
+      text: 'Una cuenta desconocida te halaga y luego pregunta fechas, calle y horarios. Es pesca de datos con buena onda. Puedes ser amable sin contar nada, y si insiste, bloquear. Yo bloqueo hasta a las palomas.',
+      examples: [
+        { mark: 'good', x: '¿Hasta cuándo te quedas? → "¡Gracias! 😊"', note: 'Agradecer no te obliga a contar tu itinerario ni que la casa está sola.' },
+        { mark: 'good', x: '¿En qué calle vives? → "Prefiero no dar mi dirección por aquí"', note: 'Claro y sin drama.' },
+        { mark: 'bad', x: '"No te digo la calle, pero es la casa azul al lado de la plaza"', note: 'Es tu dirección con pasos extra: igual te encuentran.' },
+        { mark: 'good', x: '¿A qué hora sales? → "No comparto mis horarios. Si sigues, te bloqueo"', note: 'Insistir con tu rutina es alerta. Bloquear es válido.' },
+        { mark: 'bad', x: '"Salgo 7:30 y vuelvo a las 19:00" o compartir tu ubicación en vivo', note: 'Le dices exactamente cuándo tu casa está vacía.' },
+      ],
+      tip: 'A un desconocido: ni fechas, ni calle, ni pistas, ni horarios. Amable y sin datos.',
+    },
+    {
+      emoji: '🧳',
+      title: 'Publicar el viaje sin delatarte',
+      text: 'Primero disfrutas y guardas la foto. Publicas cuando vuelves, pero antes revisas el fondo (direcciones, patentes) y quitas la ubicación. Al final la compartes solo con tus amigos.',
+      examples: [
+        { mark: 'step', x: 'Toma la foto durante el viaje' },
+        { mark: 'step', x: 'Guárdala sin publicarla' },
+        { mark: 'step', x: 'Vuelve a tu casa' },
+        { mark: 'step', x: 'Revisa el fondo y quita la ubicación' },
+        { mark: 'step', x: 'Publícala solo para tus amigos', note: 'Revisas justo antes de publicar, así nada se te escapa.' },
+      ],
+      tip: 'Foto, guardar, volver, revisar y quitar ubicación, publicar para amigos.',
+    },
+  ],
+  w7l3: [
+    {
+      emoji: '🔦',
+      title: 'Permisos con lógica',
+      text: 'Pregúntate: ¿la app necesita ese permiso para hacer su trabajo? Si la respuesta es "obvio", tiene sentido. Si no tiene relación, es sospechoso. Una linterna que quiere escucharte… no, gracias.',
+      examples: [
+        { mark: 'good', x: 'Mapas pide ubicación; videollamadas pide cámara y micrófono; notas de voz pide micrófono', note: 'Sin eso no pueden hacer lo que prometen.' },
+        { mark: 'bad', x: 'Linterna pide micrófono; calculadora pide tus contactos', note: 'Alumbrar y sumar no requieren escucharte ni el número de tu tía.' },
+        { mark: 'bad', x: 'Juego de frutas pide ubicación precisa "siempre"', note: 'Un juego no necesita seguirte todo el día.' },
+        { mark: 'bad', x: 'App de fondos de pantalla pide leer tus SMS', note: 'Leer SMS permite ver tus códigos de verificación.' },
+      ],
+      tip: 'Si el permiso no tiene que ver con lo que hace la app, es sospechoso.',
+    },
+    {
+      emoji: '🦄',
+      title: 'Cuestionarios que pescan respuestas',
+      text: 'Los cuestionarios del tipo "¿qué criatura eres?" piden tu primera mascota, la calle donde creciste o tu comida favorita. Esas son respuestas de preguntas de seguridad: las juntan para recuperar tus cuentas.',
+      examples: [
+        { mark: 'good', x: 'Es recolección de respuestas de preguntas de seguridad', note: 'Con ellas abren cuentas con "olvidé mi contraseña".' },
+        { mark: 'bad', x: 'Es pura entretención, nadie hace nada con eso', note: 'Eso es justo lo que quiere que pienses quien lo creó.' },
+        { mark: 'bad', x: 'Lo respondo con datos reales, pero por privado a la página', note: 'Por privado se los entregas igual al que los recolecta.' },
+        { mark: 'bad', x: 'Solo es peligroso si te sale una criatura fea', note: 'El riesgo no es el resultado, es lo que respondiste.' },
+      ],
+      tip: 'Mascota, calle o comida favorita = respuestas de seguridad. No se regalan.',
+    },
+    {
+      emoji: '⚙️',
+      title: 'Qué hace cada ajuste de privacidad',
+      text: 'Los ajustes de privacidad deciden quién te ve y qué sabe de ti. Aprende qué hace cada uno y podrás cerrarle la puerta a la Chismosa sin dejar de usar tus redes.',
+      examples: [
+        { mark: 'info', x: 'Perfil público: cualquiera ve tus fotos. Perfil privado: solo seguidores que aprobaste' },
+        { mark: 'info', x: 'Ubicación "solo mientras se usa": la app sabe dónde estás solo cuando está abierta' },
+        { mark: 'info', x: 'Revisar etiquetas: nadie te pone en una foto de tu perfil sin tu visto bueno' },
+        { mark: 'info', x: 'Lista de mejores amigos: un grupo chico de confianza para tus historias' },
+      ],
+      tip: 'Público = todos; privado = aprobados; mejores amigos = grupo chico; etiquetas = tú decides.',
+    },
+    {
+      emoji: '🎁',
+      title: 'Buenos ajustes vs. regalos',
+      text: 'Un buen ajuste cierra puertas o te avisa si alguien entra. Un regalo para la Chismosa abre tu perfil, tus datos o tu micrófono a quien no lo necesita.',
+      examples: [
+        { mark: 'good', x: 'Revisar qué apps tienen acceso a tu cuenta y activar alertas de inicio de sesión', note: 'Cierras puertas olvidadas y te enteras si alguien entra.' },
+        { mark: 'good', x: 'Ocultar tu lista de amigos', note: 'Así no la usan para hacerse pasar por ti ante ellos.' },
+        { mark: 'bad', x: 'Que te encuentren buscando tu número de teléfono', note: 'Conecta tu perfil con tu identidad real.' },
+        { mark: 'bad', x: 'Aceptar todas las solicitudes para tener más seguidores', note: 'Muchas son perfiles falsos que vienen a mirar.' },
+        { mark: 'bad', x: 'Micrófono "siempre" para un juego, o tu cumpleaños con año en el perfil', note: 'Permiso que sobra y pista de clave.' },
+      ],
+      tip: 'Si cierra puertas o te avisa, es buena idea. Si te expone, es regalo.',
+    },
+  ],
+  w7l4: [
+    {
+      emoji: '🎭',
+      title: 'El falso "soporte" del banco',
+      text: 'Si reclamas en redes, aparecen cuentas que se hacen pasar por el banco. Aquí hay 4 señales: el nombre de la cuenta, el pedido de claves, la urgencia con amenaza y un sitio que no es el oficial.',
+      examples: [
+        { mark: 'bad', x: 'Cuenta @bancocondor_ayuda2026', note: 'Nombre con agregados y año: no es la cuenta oficial.' },
+        { mark: 'bad', x: 'Envíanos tu clave y tu clave dinámica por este chat', note: 'Ningún banco pide claves por mensaje. Nunca.' },
+        { mark: 'bad', x: 'Antes de 30 minutos o tu cuenta será bloqueada', note: 'Urgencia falsa: el apuro es para que no pienses.' },
+        { mark: 'bad', x: 'Ingresa a bancocondor-soporte.xyz', note: 'El sitio real es bancocondor.cl, no un dominio raro.' },
+      ],
+      tip: 'Busca 4: cuenta rara, pide claves, apuro con amenaza y sitio no oficial.',
+    },
+    {
+      emoji: '🎤',
+      title: 'La voz idéntica que pide plata',
+      text: 'Hoy una voz se clona con pocos segundos de audio. Número nuevo + apuro + transferencia = alerta máxima. Confirma por otro canal o con la palabra clave familiar. Y si falla, se acabó la conversación.',
+      examples: [
+        { mark: 'good', x: '"Te llamo a tu número de siempre para confirmar"', note: 'Un canal que ya conoces desarma el engaño.' },
+        { mark: 'bad', x: '"Tu voz suena medio robótica, pero bueno, transfiero"', note: 'La sospecha era la pista: hazle caso.' },
+        { mark: 'good', x: 'Si no deja llamar: "Entonces dime la palabra clave de la familia"', note: 'Acordada en persona, ningún clon la sabe.' },
+        { mark: 'bad', x: '"Mándame foto de tu carnet para estar seguro"', note: 'Una foto de carnet se roba fácil. No prueba nada.' },
+        { mark: 'good', x: 'Palabra equivocada → "Esa no es. Corto, bloqueo y aviso a la familia"', note: 'Sin segundas oportunidades: más intentos lo ayudan a adivinar.' },
+      ],
+      tip: 'Confirma por otro canal o con la palabra clave. Si falla: corta, bloquea y avisa.',
+    },
+    {
+      emoji: '🎬',
+      title: 'Deepfakes de famosos',
+      text: 'Un deepfake es un video falso hecho con IA. Si un empresario promete duplicar tu plata y su boca se mueve raro, sospecha. Verifica en los canales oficiales de la empresa y en noticias antes de creer.',
+      examples: [
+        { mark: 'good', x: 'Lo busco en los canales oficiales de MegaTienda y en noticias', note: 'Boca rara + plata fácil = probable deepfake.' },
+        { mark: 'bad', x: 'Invierto poquito, solo para probar', note: 'Poquito igual se pierde, y luego piden más.' },
+        { mark: 'bad', x: 'Lo subió una cuenta con muchos seguidores, debe ser real', note: 'Los seguidores se compran y las cuentas se roban.' },
+        { mark: 'bad', x: 'Lo comparto para que mis amigos también ganen', note: 'Así la estafa llega a más gente.' },
+      ],
+      tip: 'Promesa de plata fácil en video: verifica en la fuente oficial. Puede ser deepfake.',
+    },
+    {
+      emoji: '🪞',
+      title: 'Si crean un perfil falso tuyo',
+      text: 'Primero guarda evidencia, porque el perfil puede desaparecer. Luego repórtalo, avisa a tus contactos para cortar el engaño y al final refuerza la privacidad de tu perfil.',
+      examples: [
+        { mark: 'step', x: 'Toma capturas del perfil falso como evidencia' },
+        { mark: 'step', x: 'Reporta el perfil a la red social por suplantación' },
+        { mark: 'step', x: 'Avisa a tus contactos que no le respondan' },
+        { mark: 'step', x: 'Revisa la privacidad de tus fotos y tu perfil' },
+      ],
+      tip: 'Captura, reporta, avisa y después refuerza tu perfil.',
+    },
+  ],
+  w7l5: [
+    {
+      emoji: '🎒',
+      title: 'Fotos de niños: con cuidado',
+      text: 'Una publicación sobre una niña puede decir dónde encontrarla. Aquí hay 4 problemas: colegio y curso, horario y puerta de salida, perfil público compartido y caras de otros niños sin permiso.',
+      examples: [
+        { mark: 'bad', x: 'Va en el Colegio Los Copihues, 1°B', note: 'Dice dónde está la niña todos los días.' },
+        { mark: 'bad', x: 'Sale a las 13:30 por la puerta de calle Las Lilas', note: 'Horario y puerta: un mapa para cualquier desconocido.' },
+        { mark: 'bad', x: '¡Perfil público, compartan!', note: 'La foto de una niña llega a miles de extraños.' },
+        { mark: 'bad', x: 'Foto de 25 niños con la cara visible', note: 'Son hijos de otras familias que no dieron permiso.' },
+      ],
+      tip: 'Busca 4: colegio, horario de salida, perfil público y caras de otros niños.',
+    },
+    {
+      emoji: '🎁',
+      title: 'El premio que nunca ganaste',
+      text: 'Si no participaste, no ganaste. Este "premio" va pidiendo de a poco: datos, luego permisos y al final un código SMS. A cada paso la respuesta es no, y al final bloqueas y reportas.',
+      examples: [
+        { mark: 'good', x: 'Pide RUT y fecha → "Un despacho no necesita eso. Además, no participé"', note: 'Dar "solo el RUT" igual es regalar el dato más goloso.' },
+        { mark: 'good', x: 'Pide app con micrófono y ubicación "siempre" → "No instalo nada"', note: 'Ninguna validación necesita eso. Ni siquiera solo el micrófono.' },
+        { mark: 'good', x: 'Pide el código SMS → "Bloqueo, reporto y no comparto el código"', note: 'Ese código entra a TU cuenta.' },
+        { mark: 'bad', x: '"Te dicto el código, pero me mandas el celular"', note: 'El único que recibe algo es el estafador: tu cuenta.' },
+      ],
+      tip: 'Ni medio dato, ni permisos raros, ni códigos. Si no participaste, no ganaste.',
+    },
+    {
+      emoji: '🔐',
+      title: 'Una clave que la Chismosa no adivine',
+      text: 'La Chismosa sabe tu nombre, tu año de nacimiento y el nombre de tu perro. Tu clave debe tener 12 o más caracteres, al menos 3 palabras separadas por espacio o guion, sin nombres, sin años y que no sea común.',
+      examples: [
+        { mark: 'good', x: 'tetera-nube-trompeta', note: '3 palabras al azar, 20 caracteres, sin nombres ni años.' },
+        { mark: 'bad', x: 'Firulais1990', note: 'Nombre del perro + año: lo primero que prueba.' },
+        { mark: 'bad', x: 'Byte loro 2024', note: 'Tiene un nombre y un año. Doble regalo.' },
+        { mark: 'bad', x: 'password123', note: 'Está en todas las listas de claves comunes.' },
+      ],
+      tip: '3+ palabras al azar, 12+ caracteres, sin nombres ni años que hayas publicado.',
+    },
+    {
+      emoji: '📒',
+      title: 'El álbum de la Chismosa',
+      text: 'Cada publicación tiene un riesgo principal: tu cara y tu voz sirven para suplantarte, lo que muestra dónde estás revela tu rutina, y lo viejo que avergüenza es huella digital que alguien leerá.',
+      examples: [
+        { mark: 'info', x: 'Suplantación: muchas fotos públicas de tu cara en alta resolución, videos largos donde hablas mucho', note: 'Copian tu cara o clonan tu voz.' },
+        { mark: 'info', x: 'Ubicación y rutina: historia diaria "llegando a la pega" con ubicación, check-in con fecha de regreso', note: 'Dicen dónde estás y cuándo tu casa está vacía.' },
+        { mark: 'info', x: 'Huella digital: comentario ofensivo de hace 10 años, fotos de fiestas que ve un reclutador', note: 'Lo que publicas queda y te puede pesar.' },
+      ],
+      tip: 'Cara y voz = suplantación; ubicación = rutina; lo viejo que avergüenza = huella.',
+    },
+    {
+      emoji: '🎂',
+      title: 'Saludar sin exponer',
+      text: 'Puedes saludar a tu hija con todo el cariño sin nombre completo, fecha de nacimiento, colegio ni cara para extraños. Una foto de espaldas, solo para amigos cercanos, dice todo lo importante.',
+      examples: [
+        { mark: 'good', x: '"¡Feliz cumple a mi niña!" con foto de espaldas, solo para amigos cercanos', note: 'Cariño completo, cero datos.' },
+        { mark: 'bad', x: '"¡Feliz 8 años, Sofi! Nació el 03/05/2018" con foto de uniforme', note: 'Nombre, fecha y colegio: el kit completo.' },
+        { mark: 'bad', x: 'Video público diciendo su nombre completo y su colegio', note: '"Que llegue a más gente" es justo el problema.' },
+        { mark: 'bad', x: 'Foto de su carnet escolar', note: 'Un documento de una niña nunca va a redes.' },
+      ],
+      tip: 'Sin nombre, fecha, colegio ni cara para extraños, y solo para gente cercana.',
+    },
+  ],
+};
+
+export default lessons;

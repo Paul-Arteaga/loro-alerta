@@ -308,7 +308,7 @@ const w: World = {
       challenges: [
         {
           t: 'spot',
-          q: 'Don Clic Supremo te manda su obra maestra. Toca las 6 señales.',
+          q: 'Don Clic Supremo te manda su obra maestra. Toca las 5 señales.',
           kind: 'email',
           from: 'seguridad@bancocondor-alertas.top',
           fromFlag: 'seguridad@bancocondor-alertas.top',

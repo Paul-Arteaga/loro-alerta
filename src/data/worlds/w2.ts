@@ -210,7 +210,7 @@ const w: World = {
       challenges: [
         {
           t: 'spot',
-          q: 'El "gerente general" te escribe un correo. Toca las 3 señales de que es un fraude.',
+          q: 'El "gerente general" te escribe un correo. Toca las 4 señales de que es un fraude.',
           kind: 'email',
           from: 'Rodrigo Valdés - Gerente <r.valdes.gerencia@correoexpress.com>',
           fromFlag: 'correoexpress.com',

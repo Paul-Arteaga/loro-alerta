@@ -14,7 +14,9 @@ const TIME = 60;
 export default function Arcade({ nav }: { nav: Nav }) {
   const { state, set } = useStore();
   const [phase, setPhase] = useState<'ready' | 'play' | 'end'>('ready');
-  const [deck, setDeck] = useState(() => shuffle(ARCADE_ITEMS));
+  // Solo cosas que ya se enseñaron: las de niveles terminados (o todas en modo prueba).
+  const learned = useMemo(() => ARCADE_ITEMS.filter((it) => state.unlockAll || !!state.stars[it.level]), [state.stars, state.unlockAll]);
+  const [deck, setDeck] = useState(() => shuffle(learned));
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
@@ -50,7 +52,8 @@ export default function Arcade({ nav }: { nav: Nav }) {
   };
 
   const start = () => {
-    setDeck(shuffle(ARCADE_ITEMS));
+    if (!learned.length) return;
+    setDeck(shuffle(learned));
     setI(0); setScore(0); scoreRef.current = 0; setCombo(0); setLeft(TIME); setLast(null);
     setPhase('play');
   };
@@ -84,12 +87,16 @@ export default function Arcade({ nav }: { nav: Nav }) {
             <T size={40} bold center color={C.yellow} style={{ lineHeight: 50 }}>{score} puntos</T>
             {record ? <T bold center color={C.green}>🏆 ¡Nuevo récord!</T> : <T center color={C.sub}>Tu récord: {state.arcadeBest}</T>}
           </>
+        ) : !learned.length ? (
+          <T center color={C.sub}>
+            Aquí solo salen cosas que ya aprendiste. Termina el primer nivel del mapa y vuelve: Byte te espera con el cronómetro.
+          </T>
         ) : (
           <T center color={C.sub}>
-            {TIME} segundos. Decide rápido si cada cosa es segura o una trampa. 5 aciertos seguidos = puntos dobles. Cada error te quita 5 segundos.{'\n\n'}Récord: {state.arcadeBest}
+            Solo salen cosas que ya aprendiste en los niveles ({learned.length} hasta ahora).{'\n'}{TIME} segundos. Decide rápido si cada cosa es segura o una trampa. 5 aciertos seguidos = puntos dobles. Cada error te quita 5 segundos.{'\n\n'}Récord: {state.arcadeBest}
           </T>
         )}
-        <Btn testID="arcade-start" title={phase === 'end' ? 'Otra vez' : '¡Empezar!'} color={C.orange} onPress={start} style={{ alignSelf: 'stretch' }} />
+        {learned.length ? <Btn testID="arcade-start" title={phase === 'end' ? 'Otra vez' : '¡Empezar!'} color={C.orange} onPress={start} style={{ alignSelf: 'stretch' }} /> : null}
         <Btn small title="Volver" color={C.card2} onPress={() => nav.back()} style={{ alignSelf: 'stretch' }} />
       </View>
     );

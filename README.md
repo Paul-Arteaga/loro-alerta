@@ -4,6 +4,7 @@ Juego para aprender ciberseguridad con **Byte**, un loro detective que desconfí
 
 ## Qué trae
 
+- **Primero se aprende, después se pregunta.** En cada nivel, Byte enseña cada truco con ejemplos (168 lecciones), después lo practicas sin perder corazones y, al final, viene la prueba con los mismos retos: solo ahí un error quita un corazón. Si pierdes, puedes repasar las lecciones o repetir solo la prueba.
 - **8 mundos, 40 niveles, 168 retos.** Cada mundo tiene 4 niveles y un jefe final (un villano gracioso).
   1. Contraseñas (Adivinator 3000)
   2. Phishing por correo (Don Clic)
@@ -14,7 +15,7 @@ Juego para aprender ciberseguridad con **Byte**, un loro detective que desconfí
   7. Privacidad (La Chismosa Digital)
   8. Cifrado y defensa final (Don Clic Supremo)
 - **9 tipos de reto:** elegir respuesta, cazar señales en un correo, deslizar "seguro o trampa", ordenar pasos, clasificar, unir parejas, crear una contraseña fuerte, descifrar un mensaje (César) y chat contra un estafador.
-- Corazones, estrellas, XP, sombreros para Byte que se desbloquean con estrellas, modo arcade de 60 segundos, glosario y ajustes.
+- Corazones, estrellas, XP, gorros para Byte que se desbloquean con estrellas, modo arcade de 60 segundos (solo con cosas que ya aprendiste), glosario y ajustes.
 - **Sonido:** 13 efectos, 3 músicas (menú, nivel y jefe) y la voz de Byte. En la página web publicada en claude.ai habla con la voz de Claude; en el teléfono usa la voz del sistema.
 - En Ajustes, **"Modo prueba"** abre todos los niveles sin tener que jugarlos en orden.
 - Todo el contenido es defensivo y educativo. Las marcas que aparecen (Banco Cóndor, etc.) son inventadas.
@@ -36,7 +37,7 @@ npm test             # valida los 8 mundos y juega los 40 niveles de principio a
 npm run typecheck
 ```
 
-La prueba `__tests__/play.test.tsx` juega los 40 niveles en orden con 3 estrellas cada uno (termina en 120/120), prueba perder todos los corazones y reintentar, y abre el arcade, el glosario, los sombreros y los ajustes. También revisa que suenen los efectos.
+La prueba `__tests__/play.test.tsx` juega los 40 niveles en orden (lección, práctica y prueba de cada reto) con 3 estrellas cada uno, y termina en 120/120. También revisa que en la práctica un error no quite vida y en la prueba sí, que se pueda perder y reintentar, que el arcade espere hasta que aprendas algo, y que suenen los efectos.
 
 ## Publicar en Google Play y App Store (lo haces tú)
 
@@ -67,6 +68,7 @@ Crea `dist/` (web normal) y `dist-web/` (con rutas relativas, lista para publica
 ## Cómo está hecho
 
 - `src/data/worlds/w1.ts` … `w8.ts`: el contenido de cada mundo (niveles, retos, glosario, villano).
+- `src/data/lessons/w1.ts` … `w8.ts`: lo que Byte enseña antes de cada reto (una lección por reto, en el mismo orden).
 - `src/game/validate.ts`: reglas que debe cumplir cada mundo; `npm test` las revisa.
 - `src/challenges/`: un componente por tipo de reto.
 - `src/screens/`: inicio, mapa, nivel, resultado, arcade, glosario, sombreros y ajustes.
@@ -76,4 +78,4 @@ Crea `dist/` (web normal) y `dist-web/` (con rutas relativas, lista para publica
 
 ### Agregar niveles
 
-Edita el archivo del mundo en `src/data/worlds/` siguiendo los tipos de `src/game/types.ts`, y corre `npm test`: la validación avisa si algo no cuadra (cada mundo tiene 5 niveles, 4 retos por nivel y 5 en el jefe, al menos 3 tipos distintos por nivel).
+Edita el archivo del mundo en `src/data/worlds/` y agrega su lección en `src/data/lessons/`, siguiendo los tipos de `src/game/types.ts`. Después corre `npm test`: la validación avisa si algo no cuadra (cada mundo tiene 5 niveles, 4 retos por nivel y 5 en el jefe, al menos 3 tipos distintos por nivel, y cada reto necesita su lección).

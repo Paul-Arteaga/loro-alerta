@@ -42,8 +42,8 @@ export function shade(hex: string, k = 0.65) {
   return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
 }
 
-export function Card({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
-  return <View style={[st.card, style]}>{children}</View>;
+export function Card({ children, style, testID }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; testID?: string }) {
+  return <View style={[st.card, style]} testID={testID}>{children}</View>;
 }
 
 export function T({ children, style, size = 16, bold, color = C.text, center }: {

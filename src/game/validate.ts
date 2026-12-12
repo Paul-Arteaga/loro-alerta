@@ -38,6 +38,7 @@ export function checkChallenge(c: Challenge): string[] {
       if (flags < 2) p.push('al menos 2 señales');
       if (c.parts.filter((x) => typeof x === 'string').length < 2) p.push('al menos 2 trozos de texto normal');
       if (c.kind === 'email' && !c.subject) p.push('email necesita subject');
+      { const m = c.q.match(/\b(\d)\s+(señales|datos|problemas|pistas|errores|cosas|que)\b/); if (m && Number(m[1]) !== flags) p.push(`q dice ${m[1]} pero hay ${flags} señales para tocar`); }
       break;
     }
     case 'swipe':
@@ -73,4 +74,31 @@ export function checkChallenge(c: Challenge): string[] {
       break;
   }
   return p;
+}
+
+/** Revisa que cada reto del mundo tenga su lección antes. */
+export function validateLessons(w: World, lessons: import('./types').WorldLessons): string[] {
+  const errs: string[] = [];
+  const e = (m: string) => errs.push(`${w.id} lecciones: ${m}`);
+  const ids = new Set(w.levels.map((l) => l.id));
+  Object.keys(lessons).forEach((k) => !ids.has(k) && e(`nivel desconocido ${k}`));
+  w.levels.forEach((l) => {
+    const ls = lessons[l.id];
+    if (!ls) return e(`${l.id}: faltan las lecciones`);
+    if (ls.length !== l.challenges.length) e(`${l.id}: debe tener ${l.challenges.length} lecciones (tiene ${ls.length})`);
+    ls.forEach((x, j) => {
+      const at = `${l.id} lección ${j + 1}`;
+      if (!x.emoji) e(`${at}: falta emoji`);
+      if (!x.title || x.title.length > 45) e(`${at}: title vacío o de más de 45 caracteres`);
+      if (!x.text || x.text.length < 30 || x.text.length > 280) e(`${at}: text debe tener 30 a 280 caracteres (tiene ${x.text?.length})`);
+      if (!x.tip || x.tip.length > 110) e(`${at}: tip vacío o de más de 110 caracteres`);
+      if (!x.examples || x.examples.length < 1 || x.examples.length > 5) e(`${at}: 1 a 5 ejemplos`);
+      x.examples?.forEach((ex, k) => {
+        if (!['good', 'bad', 'step', 'info'].includes(ex.mark)) e(`${at} ejemplo ${k + 1}: mark inválido`);
+        if (!ex.x || ex.x.length > 140) e(`${at} ejemplo ${k + 1}: x vacío o de más de 140 caracteres`);
+        if (ex.note && ex.note.length > 140) e(`${at} ejemplo ${k + 1}: note de más de 140 caracteres`);
+      });
+    });
+  });
+  return errs;
 }
