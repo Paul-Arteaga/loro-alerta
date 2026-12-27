@@ -1,0 +1,60 @@
+name: Compilar Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Pruebas
+        run: npm test -- --ci
+
+      - name: Generar proyecto Android
+        run: CI=1 npx expo prebuild -p android --no-install --clean
+
+      - name: Compilar .aab y .apk de release
+        working-directory: android
+        run: ./gradlew --no-daemon bundleRelease assembleRelease
+
+      # La llave de subida NO está en GitHub. Estos archivos salen firmados con la
+      # llave de prueba de Expo y se vuelven a firmar fuera de GitHub con la llave de Paul.
+      - name: Guardar compilados en la rama "compilados"
+        run: |
+          set -e
+          mkdir -p /tmp/out
+          cp android/app/build/outputs/bundle/release/app-release.aab /tmp/out/
+          cp android/app/build/outputs/apk/release/app-release.apk /tmp/out/
+          echo "${GITHUB_SHA}" > /tmp/out/commit.txt
+          cd /tmp/out
+          git init -q -b compilados
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Compilado de ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" compilados
